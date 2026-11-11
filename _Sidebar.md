@@ -13,7 +13,7 @@
 #### 2.1 회원 및 인증 (Auth)
 * [개요 및 API 명세](Domain-Auth)
 
-#### 2.2 식재료 & 냉장고 (Fridge)
+#### 2.2 냉장고 (Fridge)
 * [개요 및 API 명세](Domain-Fridge)
 * [💡 결정: 표준 식재료 매핑에 Nori 분석기 도입](ADR-Fridge-Nori-Mapping)
 * [🛠️ 해결: 대량 식재료 벌크 등록 시 성능 개선](TS-Fridge-Bulk-Insert)
