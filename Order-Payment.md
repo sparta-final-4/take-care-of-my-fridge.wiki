@@ -31,7 +31,6 @@ stateDiagram-v2
     REFUNDED --> [*]
 ```
 
-### 주문부터 냉장고 입고까지
 <img src="https://github.com/user-attachments/assets/f4f52345-46dd-4a6c-a46e-690bd2c8f68a" alt="주문부터 냉장고 입고까지" width="100%">
 
 ### 환불
