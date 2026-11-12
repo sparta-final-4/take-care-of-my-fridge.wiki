@@ -19,25 +19,10 @@
 ## 2. 핵심 흐름
 
 ### 레시피 검색
-```mermaid
-flowchart TD
-    Q[검색 요청] --> E{검색어 있음 &<br/>엔진 = elasticsearch?}
-    E -- 아니오 --> M[MySQL 조회]
-    E -- 예 --> K["ES 키워드 검색<br/>cross_fields + AND<br/>이름^3 · 재료^2 · 요약"]
-    K -- ES 장애 --> M
-    K --> Z{결과 0건 &<br/>벡터 검색 켜짐?}
-    Z -- 예 --> V["kNN 벡터 검색<br/>(같은 필터·정렬)"]
-    Z -- 아니오 --> IDS
-    V --> IDS[ES에서 ID 목록만 받음]
-    IDS --> DB["ID 순서대로 DB에서 읽기<br/>가격·할인·판매 상태는 DB 값"]
-    M --> R[응답]
-    DB --> R
-```
-- ES는 **ID와 전체 건수만** 돌려주고, 화면에 보이는 값은 항상 DB에서 읽습니다. 색인이 늦어 판매 중지 상품이 섞여도 이때 걸러집니다.
-- ES가 실패하면 오류 없이 MySQL 조회로 대신하고 경고 로그만 남깁니다.
+<img src="https://github.com/user-attachments/assets/add499e8-4136-4d36-8a68-fc64b1d892cf" alt="레시피 검색" width="100%">
 
-### 색인 갱신
-레시피·상품을 등록·수정·삭제하면 `RecipeChangedEvent`·`ProductChangedEvent`를 커밋 뒤 받아 그 문서만 다시 색인합니다. 상품은 매일 02시에 한 서버만(ShedLock `esProductReindex`) 전체를 다시 색인합니다.
+### 검색 색인 유지
+<img src="https://github.com/user-attachments/assets/d8ea8b62-ad94-4edc-afba-f48abd6f450d" alt="검색 색인 유지" width="100%">
 
 ## 3. 주요 API
 | Method | Path | 설명 |
