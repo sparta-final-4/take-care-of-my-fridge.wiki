@@ -18,10 +18,8 @@
 
 ## 2. 핵심 흐름
 
-### 레시피 검색
 <img src="https://github.com/user-attachments/assets/add499e8-4136-4d36-8a68-fc64b1d892cf" alt="레시피 검색" width="100%">
 
-### 검색 색인 유지
 <img src="https://github.com/user-attachments/assets/d8ea8b62-ad94-4edc-afba-f48abd6f450d" alt="검색 색인 유지" width="100%">
 
 ## 3. 주요 API
