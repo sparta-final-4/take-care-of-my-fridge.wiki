@@ -20,7 +20,7 @@
 
 ### 재료 이름 → 표준 재료 매핑 (`IngredientMatcher`)
 ```mermaid
-flowchart LR
+flowchart TD
     A["입력 이름<br/>[특가] 국산 흙대파 300g"] --> B["다듬기<br/>괄호·수량·단위 제거"]
     B --> C{DB에 같은 이름?}
     C -- 예 --> OK[표준 재료]
