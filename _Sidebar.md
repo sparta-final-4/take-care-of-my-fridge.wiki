@@ -3,9 +3,9 @@
 ---
 
 #### 🏛️ 1. 아키텍처
-* [시스템 구성도](Architecture-System-Overview)
-* [레이어/패키지 규칙](Architecture-Package-Rules)
-* [ERD & 테이블 설명](Architecture-ERD)
+* [시스템 구성도 ↗](https://github.com/sparta-final-4/take-care-of-my-fridge#4-시스템-구성도)
+* [레이어/패키지 규칙 ↗](https://github.com/sparta-final-4/take-care-of-my-fridge/blob/dev/docs/conventions/backend.md)
+* [ERD ↗](https://github.com/sparta-final-4/take-care-of-my-fridge/blob/dev/docs/database/erd.md) · [데이터 사전 ↗](https://github.com/sparta-final-4/take-care-of-my-fridge/blob/dev/docs/database/data-dictionary.md)
 
 #### 🧩 2. 도메인
 * [👤 회원 · 인증](Member-Auth)
@@ -24,10 +24,12 @@
 * [인프라 트러블슈팅](Tech-Infra-Troubleshooting)
 
 #### 🚀 4. 개발 환경 & 배포
-* [로컬 실행 / 환경변수](Environment-Local-Setup)
+* [로컬 실행 / 환경변수 ↗](https://github.com/sparta-final-4/take-care-of-my-fridge#7-실행-방법)
 * [CI/CD 파이프라인](CI-CD-Pipeline)
 
 #### 🤝 5. 협업 규칙
-* [코드 컨벤션](Collaboration-Code-Convention)
-* [커밋/브랜치 전략](Collaboration-Branch-Strategy)
-* [PR/리뷰 규칙](Collaboration-PR-Rules)
+* 코드 컨벤션: [BE ↗](https://github.com/sparta-final-4/take-care-of-my-fridge/blob/dev/docs/conventions/backend.md) · [FE ↗](https://github.com/sparta-final-4/take-care-of-my-fridge/blob/dev/docs/conventions/frontend.md)
+* [커밋 · 브랜치 · PR 규칙 ↗](https://github.com/sparta-final-4/take-care-of-my-fridge/blob/dev/docs/conventions/git.md)
+
+---
+<sub>↗ 표시는 저장소의 README · docs 문서로 이동합니다.</sub>
