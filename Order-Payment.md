@@ -31,29 +31,8 @@ stateDiagram-v2
     REFUNDED --> [*]
 ```
 
-### 결제창 결제
-```mermaid
-sequenceDiagram
-    actor U as 회원
-    participant P as 결제
-    participant PG as PortOne
-    participant O as 주문
-    participant C as 장바구니
-    U->>P: 결제 준비 (결제대행사 선택)
-    P->>P: 남은 결제 대기 건 PG 조회 후 정리
-    P-->>U: 결제 ID · 채널 키 · 결제 방식
-    U->>PG: 결제창에서 결제
-    U->>P: 결제 확정 요청
-    P->>PG: 결제 건 직접 조회 (브라우저 결과는 믿지 않음)
-    P->>P: 금액 = 주문 금액? 만료 전 결제?
-    alt 불일치 · 만료 · 주문이 결제 대기 아님
-        P->>PG: 보상 취소
-    else 정상
-        P->>O: 결제 완료 처리 (PAID)
-        P--)C: PaymentCompletedEvent → 결제한 상품 장바구니에서 삭제
-    end
-    PG--)P: 웹훅 (창을 닫아 확정 요청이 안 와도 승인)
-```
+### 주문부터 냉장고 입고까지
+<img src="https://github.com/user-attachments/assets/f4f52345-46dd-4a6c-a46e-690bd2c8f68a" alt="주문부터 냉장고 입고까지" width="100%">
 
 ### 환불
 신청 → `REQUESTED` 저장 → **트랜잭션 밖에서** PG 부분 취소(멱등 키 = 환불 ID 기반 UUID) → 성공하면 `COMPLETED` + 재고 복구 + 결제 이력에 취소 기록 + 주문 상태 맞춤. PG 결과를 모르면 바로 PG를 조회하고, 그래도 모르면 웹훅·5분 주기 정리 스케줄러가 마무리합니다.
