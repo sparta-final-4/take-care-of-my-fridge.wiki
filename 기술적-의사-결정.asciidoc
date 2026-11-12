@@ -1,0 +1,10 @@
+> 🔍 기술적 고민 · 여러 대안 중 하나를 고른 이유와 트레이드오프를 정리합니다.
+
+| 결정 | 선택 | 핵심 이유 | 관련 도메인 |
+| --- | --- | --- | --- |
+| [AI 답변 동시 전송 잠금](AI-%EB%8B%B5%EB%B3%80-%EB%8F%99%EC%8B%9C-%EC%A0%84%EC%86%A1-%EC%9E%A0%EA%B8%88) | Redis SET NX + 요청 토큰 Lua 해제 | 잠그는 스레드와 푸는 스레드가 달라 스레드 기반 락을 쓸 수 없음 | [AI 상담](AI-Chat) |
+| [실시간 알림 전송 구조](%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%95%8C%EB%A6%BC-%EC%A0%84%EC%86%A1-%EA%B5%AC%EC%A1%B0) | Kafka 요청 + Redis Pub/Sub(회원 ID만) + SSE | 서버가 여러 대여도 연결을 가진 서버가 신호를 보내고, 신호에 내용을 싣지 않아 정보가 새지 않음 | [실시간 알림](Notification) |
+| [검색은 Elasticsearch, 인기 검색어는 Redis](%EA%B2%80%EC%83%89%EC%9D%80-Elasticsearch,-%EC%9D%B8%EA%B8%B0-%EA%B2%80%EC%83%89%EC%96%B4%EB%8A%94-Redis) | ES + nori(BM25) + kNN 폴백, Redis Set + ZSet | 형태소·순위·동의어·벡터를 한 곳에서, 인기 검색어는 중복 방지와 상위 10개 조회를 명령 하나씩으로 | [검색 · 레시피 · 상품](Search-and-Recipe) |
+| [결제·환불 분리와 결제 이력 원장](%EA%B2%B0%EC%A0%9C%C2%B7%ED%99%98%EB%B6%88-%EB%B6%84%EB%A6%AC%EC%99%80-%EA%B2%B0%EC%A0%9C-%EC%9D%B4%EB%A0%A5-%EC%9B%90%EC%9E%A5) | 결제 상태에 환불을 넣지 않고 추가만 하는 원장으로 정산 | 여러 번의 부분 환불, 콘솔·보상 취소까지 빠짐없이 다시 계산 가능 | [주문 · 결제](Order-Payment) |
+
+함께 보기: [트러블 슈팅](%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85) · [성능 개선](%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)
