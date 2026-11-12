@@ -18,35 +18,11 @@
 
 ## 2. 핵심 흐름
 
-### 재료 이름 → 표준 재료 매핑 (`IngredientMatcher`)
-```mermaid
-flowchart TD
-    A["입력 이름<br/>[특가] 국산 흙대파 300g"] --> B["다듬기<br/>괄호·수량·단위 제거"]
-    B --> C{DB에 같은 이름?}
-    C -- 예 --> OK[표준 재료]
-    C -- 아니오 --> D["ES 후보 검색"]
-    D --> E{1등이 정확 일치?}
-    E -- 예 --> OK
-    E -- 아니오 --> F{"입력 이름이 후보 이름으로 끝남?<br/>(두 글자 이상 후보)"}
-    F -- 예 --> OK
-    F -- 아니오 --> X["ING_CUSTOM (기타)"]
-```
-- 한국어 재료명은 수식어가 앞에, 재료가 끝에 온다는 점을 이용해 **끝부분이 같은 후보만** 고릅니다. 점수만 보면 "마늘빵 → 마늘", "콜라 → 루콜라"처럼 엉뚱한 재료가 잡히기 때문입니다.
-- ES가 꺼져 있거나 장애면 그 이름은 `ING_CUSTOM`으로 두고 등록은 계속합니다.
+### 재료 이름 매칭
+<img src="https://github.com/user-attachments/assets/ee1ab4d1-1c80-4789-811e-b805d9fc8173" alt="재료 이름 매칭" width="100%">
 
-### 구매 확정 → 냉장고 입고
-```mermaid
-sequenceDiagram
-    participant O as 주문
-    participant K as Kafka<br/>purchase-confirmed
-    participant F as 냉장고
-    O->>O: 구매 확정 (커밋)
-    O-)K: 확정 수량이 남은 주문 상품 발행
-    K-)F: PurchaseConfirmedConsumer
-    F->>F: 이미 입고된 주문 상품 거르기
-    F->>F: 상품 → 표준 재료 변환 후 저장<br/>+ 입고 이력(order_item_id UNIQUE)
-    Note over F: 같은 메시지가 다시 와도<br/>유니크 제약으로 건너뜀
-```
+### 주문부터 냉장고 입고까지
+<img src="https://github.com/user-attachments/assets/f4f52345-46dd-4a6c-a46e-690bd2c8f68a" alt="주문부터 냉장고 입고까지" width="100%">
 
 ## 3. 주요 API
 | Method | Path | 설명 |
