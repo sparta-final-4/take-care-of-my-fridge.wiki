@@ -5,7 +5,7 @@
 이 위키에는 도메인마다 **무엇이 어떻게 동작하고, 왜 그렇게 만들었는지**를 정리합니다.
 프로젝트 소개·기술 스택·아키텍처·실행 방법·팀원은 [README](https://github.com/sparta-final-4/take-care-of-my-fridge#readme)를, API·DB 계약은 레포의 `docs/`를 참고하세요.
 
-<img src="https://raw.githubusercontent.com/wiki/sparta-final-4/take-care-of-my-fridge/images/contributions.svg" alt="팀 커밋 기록">
+<img src="https://raw.githubusercontent.com/wiki/sparta-final-4/take-care-of-my-fridge/team-contributions.svg" alt="팀 커밋 기록">
 
 ---
 
