@@ -4,7 +4,9 @@
 
 본 공간은 `take-care-of-my-fridge` 프로젝트의 아키텍처, 도메인 비즈니스 로직, 기술적 의사결정, 트러블슈팅 및 협업 규칙을 정리한 개발 위키입니다.
 
-<img src="https://raw.githubusercontent.com/wiki/sparta-final-4/take-care-of-my-fridge/team-contributions.svg" alt="팀 커밋 기록">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/sparta-final-4/take-care-of-my-fridge/team-contributions.svg" alt="팀 커밋 기록">
+</p>
 
 
 
