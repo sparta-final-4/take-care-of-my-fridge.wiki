@@ -18,10 +18,8 @@
 
 ## 2. 핵심 흐름
 
-### 재료 이름 매칭
 <img src="https://github.com/user-attachments/assets/ee1ab4d1-1c80-4789-811e-b805d9fc8173" alt="재료 이름 매칭" width="100%">
 
-### 주문부터 냉장고 입고까지
 <img src="https://github.com/user-attachments/assets/f4f52345-46dd-4a6c-a46e-690bd2c8f68a" alt="주문부터 냉장고 입고까지" width="100%">
 
 ## 3. 주요 API
