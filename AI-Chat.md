@@ -18,39 +18,7 @@
 
 ## 2. 핵심 흐름
 
-### 메시지 하나 처리
-```mermaid
-sequenceDiagram
-    actor U as 회원
-    participant C as 상담
-    participant R as Redis
-    participant AI as OpenAI
-    U->>C: 메시지 보내기
-    C->>C: 상담 확인 (본인 · 진행 중 · 30분 이내)
-    C->>R: 답 받기 잠금 SET NX (150초)
-    alt 이미 답 받는 중
-        C-->>U: 409 CHAT_009
-    end
-    C->>C: 단어 차단 (AI 호출 없음)
-    C->>R: 하루 횟수 차감 (30회)
-    C->>AI: 의도 판단
-    C->>C: 서버 단어 안전망으로 의도 보정
-    C->>AI: 답 생성 (스트리밍)
-    AI--)U: SSE 이벤트 (카드 · 글 조각)
-    C->>C: 사용자 말 + 답 저장
-    C--)U: done
-    C->>R: 잠금 해제 (토큰이 같을 때만)
-```
-
-### 의도 종류
-| 의도 | 뜻 |
-|---|---|
-| `RECOMMEND` | 새 추천 |
-| `REFINE` | 직전 추천 조건을 바꿔 다시 추천 |
-| `RECIPE_DETAIL` | 추천한 레시피 하나 자세히 |
-| `GENERAL` | 일반 질문 (AI 의도 판단이 실패해도 여기로) |
-| `FRIDGE` · `SHOP` | 냉장고 보기 · 사기 |
-| `OFF_TOPIC` · `BLOCKED` · `SELF_HARM` | AI 답 없이 서버 안내 답 |
+<img src="https://github.com/user-attachments/assets/1b350cde-5183-4fa3-9736-4aa936845b00" alt="AI 상담: 레시피·재료·밀키트 추천" width="100%">
 
 ## 3. 주요 API
 | Method | Path | 설명 |
